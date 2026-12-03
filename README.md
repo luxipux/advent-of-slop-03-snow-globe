@@ -1,32 +1,36 @@
-# My Advent of AI Slop entry
+# Snowfall at the Thais Depot
 
-A template for [Advent of AI Slop](https://advent-of-slop.quesma.com): one small web page a day, 1 to 24 December
-2026, built with any AI tool and published on your own GitHub Pages. One copy of this template per day.
+Day 3 of [Advent of AI Slop](https://advent-of-slop.quesma.com/day/3/): "Snow globe", a snow globe of your hometown that
+you can shake. My hometown is the Thais depot, where I spent hours trading in the depot slots.
 
-1. **Use this template** (the green button above) to make your own copy. Owner: you. Visibility: public. Name: the
-   one shown behind the day's door, such as `advent-of-slop-01-living-fishtank`.
-2. Switch on publishing, as below.
-3. Tell your coding agent what you want to build, and give it the instructions shown next to the day's idea.
+**Live:** https://luxipux.github.io/advent-of-slop-03-snow-globe/
 
-## Publishing
+A pixel-art depot sits in a glass globe. Classic runemakers stand in their slots, cast runes and shout trade offers while
+the snow falls outside the warm depot.
 
-Every push to `main` publishes the page at `https://<you>.github.io/<repository>/`. GitHub needs it switched on
-once per repository:
+- **Shake it:** drag the globe with the mouse or a finger, press Space (Shift+Space shakes harder) or shake your phone.
+- **Shake consequences:** a gentle shake sends the snow swirling. A hard shake knocks the runemakers over. If you keep
+  shaking, someone dies, drops a backpack, respawns at the temple and walks back for it.
+- **The interface:** click anything for a "You see…" in the server log. Every shake trains your shielding skill.
 
-- **Settings > Pages > Source: GitHub Actions**
-- or, with the GitHub CLI: `gh api -X POST "repos/{owner}/{repo}/pages" -f build_type=workflow`
+## Sources
 
-If a "Publish" run failed before that, open it in the **Actions** tab and press **Re-run all jobs**.
+None. All pictures and sounds are drawn or synthesised in code (Canvas 2D and Web Audio), and the music-box tune is
+generated at random.
 
-## More
+This is an unofficial fan tribute to [Tibia](https://www.tibia.com). It uses no game assets and is not affiliated with
+CipSoft.
 
-Step by step, from no GitHub account at all: [how to start](https://advent-of-slop.quesma.com/start/).
+## How it was made
 
-It is Vite and TypeScript with pnpm, and a workflow that publishes every push to `main`. What you build is yours
-to choose. Details for you and your agent: [AGENTS.md](AGENTS.md).
+- **Model:** Claude Opus 5.5 (the planning questions were asked on Claude Sonnet 5.5).
+- **Agent:** Claude in the claude.ai app (a cloud agent built on Claude Code). It asked about the idea, then wrote all
+  the code, took screenshots with a headless browser to check it, and published it.
+- **Tokens:** one session; the exact count was not available inside it.
+- Plain TypeScript and Vite with no extra packages.
 
 ```sh
 pnpm install
-pnpm dev      # http://localhost:5173/
+pnpm dev
 pnpm build
 ```
